@@ -1,11 +1,13 @@
 class Solution:
-    def dailyTemperatures(self, temp: List[int]) -> List[int]:
-        n=len(temp)
-        res=[0]*n
+    def dailyTemperatures(self, temp: list[int]) -> list[int]:
+        ## monotonic stack
         stk=[]
-        for i in range(n):
-            while stk and temp[i]>temp[stk[-1]]:
-                index=stk.pop()
-                res[index]=i-index
-            stk.append(i)
-        return res
+        ans=[0]*len(temp)
+        for i in range(len(temp)-1,-1,-1):
+            while stk and stk[-1][0]<=temp[i]:
+                stk.pop()
+            if stk:
+                ans[i]=stk[-1][1]-i
+            stk.append((temp[i],i))
+
+        return ans
